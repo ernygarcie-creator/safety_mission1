@@ -4,78 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Safety Mission – Make Work Great Again</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Adobe Fonts: ITC Avant Garde Gothic Pro -->
+<link rel="stylesheet" href="https://use.typekit.net/jhi6xbp.css">
+
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
   :root {
-    --void: #05060f;
-    --deep: #0b0e22;
-    --navy: #111840;
-    --card: #141b3c;
+    --void:   #05060f;
+    --deep:   #0b0e22;
+    --navy:   #111840;
+    --card:   #141b3c;
     --accent: #00e5ff;
-    --gold: #ffd166;
-    --green: #06d6a0;
-    --coral: #ff6b6b;
-    --muted: #8892b0;
-    --light: #e8eaf6;
-    --white: #ffffff;
-    --glow: 0 0 30px rgba(0,229,255,0.25);
+    --gold:   #ffd166;
+    --green:  #06d6a0;
+    --coral:  #ff6b6b;
+    --muted:  #8892b0;
+    --light:  #e8eaf6;
+    --white:  #ffffff;
+    --glow:      0 0 30px rgba(0,229,255,0.25);
     --glow-gold: 0 0 30px rgba(255,209,102,0.3);
+
+    /* Typography shorthand */
+    --font-main:  "itc-avant-garde-gothic-pro", sans-serif;
   }
 
   * { margin:0; padding:0; box-sizing:border-box; }
 
   html, body {
     height: 100%;
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-main);
+    font-weight: 300;
     background: var(--void);
     color: var(--light);
     overflow: hidden;
   }
 
-  /* STARS */
-  #stars { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
-  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d) ease-in-out infinite; }
+  /* ── STARS ── */
+  #stars { position:fixed;inset:0;z-index:0;overflow:hidden; }
+  .star  { position:absolute;border-radius:50%;background:white;animation:twinkle var(--d) ease-in-out infinite; }
   @keyframes twinkle { 0%,100%{opacity:var(--min-op);transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
 
-  /* NEBULA */
-  .nebula { position: fixed; border-radius: 50%; filter: blur(80px); animation: drift 20s ease-in-out infinite alternate; }
+  /* ── NEBULA ── */
+  .nebula { position:fixed;border-radius:50%;filter:blur(80px);animation:drift 20s ease-in-out infinite alternate; }
   .nebula-1 { width:500px;height:500px;background:rgba(0,229,255,0.06);top:-100px;right:-50px; }
   .nebula-2 { width:400px;height:400px;background:rgba(255,209,102,0.05);bottom:-100px;left:-50px;animation-delay:-10s; }
   @keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,20px) scale(1.08)} }
 
-  /* SCREENS */
+  /* ── SCREENS ── */
   .screen {
-    position: fixed; inset: 0; z-index: 10;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px; opacity: 0; pointer-events: none;
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    transform: translateY(20px); overflow-y: auto;
+    position:fixed;inset:0;z-index:10;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px;opacity:0;pointer-events:none;
+    transition:opacity 0.5s ease,transform 0.5s ease;
+    transform:translateY(20px);overflow-y:auto;
   }
-  .screen.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+  .screen.active { opacity:1;pointer-events:all;transform:translateY(0); }
 
-  /* LOGO */
-  .logo-wrap { text-align: center; margin-bottom: 32px; }
+  /* ── LOGO ── */
+  .logo-wrap { text-align:center;margin-bottom:32px; }
   .logo-title {
-    font-family: 'Orbitron', monospace; font-weight: 900;
-    font-size: clamp(2.2rem, 8vw, 4rem); color: var(--white);
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: clamp(2.2rem,8vw,4rem);
+    color: var(--white);
     text-shadow: 0 0 40px rgba(0,229,255,0.6), 0 0 80px rgba(0,229,255,0.3);
-    letter-spacing: 0.08em; line-height: 1;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
   }
   .logo-title span { color: var(--accent); }
-  .logo-dot { display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 4px;vertical-align:middle;animation:pulse-dot 2s ease-in-out infinite; }
+
+  .logo-dot {
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--accent);margin:0 6px;vertical-align:middle;
+    animation:pulse-dot 2s ease-in-out infinite;
+  }
   @keyframes pulse-dot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.8);opacity:0.6} }
-  .slogan-1 { font-family:'Space Mono',monospace;font-size:clamp(0.7rem,2.5vw,1rem);color:var(--gold);letter-spacing:0.25em;text-transform:uppercase;margin-top:12px;animation:shimmer 3s ease-in-out infinite; }
+
+  .slogan-1 {
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: clamp(0.7rem,2.5vw,1rem);
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 12px;
+    animation: shimmer 3s ease-in-out infinite;
+  }
   @keyframes shimmer { 0%,100%{opacity:0.8} 50%{opacity:1;text-shadow:0 0 20px rgba(255,209,102,0.7)} }
-  .slogan-2 { font-family:'DM Sans',sans-serif;font-size:clamp(0.65rem,2vw,0.85rem);color:var(--muted);letter-spacing:0.15em;margin-top:6px;font-style:italic; }
-  .badge { display:inline-block;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:var(--accent);font-size:0.65rem;letter-spacing:0.15em;padding:4px 14px;border-radius:20px;margin-top:14px;font-family:'Space Mono',monospace; }
 
-  /* CARD */
-  .card { background:rgba(20,27,60,0.85);border:1px solid rgba(0,229,255,0.15);border-radius:20px;padding:clamp(24px,5vw,40px);width:100%;max-width:440px;backdrop-filter:blur(20px);box-shadow:0 24px 80px rgba(0,0,0,0.6),var(--glow); }
+  .slogan-2 {
+    font-family: var(--font-main);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(0.65rem,2vw,0.85rem);
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-top: 6px;
+  }
+  .badge {
+    display:inline-block;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
+    color:var(--accent);font-size:0.65rem;letter-spacing:0.2em;padding:4px 14px;
+    border-radius:20px;margin-top:14px;
+    font-family:var(--font-main);font-weight:700;text-transform:uppercase;
+  }
 
-  /* FORM */
-  .field-label { display:block;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:'Space Mono',monospace; }
-  .field-input { width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(0,229,255,0.2);border-radius:10px;padding:14px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.3s,box-shadow 0.3s;-webkit-appearance:none; }
+  /* ── CARD ── */
+  .card {
+    background:rgba(20,27,60,0.85);border:1px solid rgba(0,229,255,0.15);
+    border-radius:20px;padding:clamp(24px,5vw,40px);
+    width:100%;max-width:440px;backdrop-filter:blur(20px);
+    box-shadow:0 24px 80px rgba(0,0,0,0.6),var(--glow);
+  }
+
+  /* ── FORM ── */
+  .field-label {
+    display:block;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:8px;
+    font-family:var(--font-main);font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  .field-label i { font-size:0.75rem;opacity:0.8; }
+
+  .field-input {
+    width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(0,229,255,0.2);
+    border-radius:10px;padding:14px 16px;color:var(--white);
+    font-family:var(--font-main);font-weight:300;font-size:0.95rem;
+    outline:none;transition:border-color 0.3s,box-shadow 0.3s;-webkit-appearance:none;
+  }
   .field-input:focus { border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,255,0.12); }
   .field-input::placeholder { color:var(--muted); }
   .field-group { margin-bottom:20px; }
@@ -83,28 +142,53 @@
   /* PASSWORD TOGGLE */
   .pass-wrap { position:relative; }
   .pass-wrap .field-input { padding-right:48px; }
-  .pass-toggle { position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:4px;transition:color 0.2s;line-height:1; }
+  .pass-toggle {
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    background:none;border:none;cursor:pointer;color:var(--muted);
+    font-size:0.9rem;padding:4px;transition:color 0.2s;line-height:1;
+  }
   .pass-toggle:hover { color:var(--accent); }
 
-  /* BUTTONS */
-  .btn-primary { width:100%;padding:16px;background:linear-gradient(135deg,var(--accent),#0088cc);border:none;border-radius:12px;color:var(--void);font-family:'Orbitron',monospace;font-weight:700;font-size:0.85rem;letter-spacing:0.15em;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s,filter 0.2s;box-shadow:0 8px 32px rgba(0,229,255,0.3);margin-top:8px; }
+  /* ── BUTTONS ── */
+  .btn-primary {
+    width:100%;padding:16px;
+    background:linear-gradient(135deg,var(--accent),#0088cc);
+    border:none;border-radius:12px;color:var(--void);
+    font-family:var(--font-main);font-weight:700;font-size:0.85rem;
+    letter-spacing:0.2em;text-transform:uppercase;
+    cursor:pointer;transition:transform 0.2s,box-shadow 0.2s,filter 0.2s;
+    box-shadow:0 8px 32px rgba(0,229,255,0.3);margin-top:8px;
+  }
   .btn-primary:hover { transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 40px rgba(0,229,255,0.4); }
   .btn-primary:active { transform:translateY(0); }
-  .btn-back { background:none;border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:var(--muted);padding:10px 20px;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.2s;margin-bottom:20px; }
+
+  .btn-back {
+    background:none;border:1px solid rgba(255,255,255,0.15);border-radius:10px;
+    color:var(--muted);padding:10px 20px;
+    font-family:var(--font-main);font-weight:300;font-size:0.75rem;
+    letter-spacing:0.12em;cursor:pointer;transition:all 0.2s;margin-bottom:20px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
   .btn-back:hover { color:var(--white);border-color:rgba(255,255,255,0.3); }
 
   /* PRIVACY */
-  .privacy-link { text-align:center;margin-top:20px;font-size:0.72rem;color:var(--muted); }
+  .privacy-link { text-align:center;margin-top:20px;font-size:0.72rem;color:var(--muted);font-weight:300; }
   .privacy-link a { color:var(--accent);text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;transition:border-color 0.2s; }
   .privacy-link a:hover { border-color:var(--accent); }
 
-  /* HUB */
-  .welcome-name { font-family:'Orbitron',monospace;font-size:clamp(1.1rem,4vw,1.5rem);color:var(--white);margin-bottom:4px; }
-  .welcome-role { font-size:0.8rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:4px;font-family:'Space Mono',monospace; }
-  .welcome-org  { font-size:0.75rem;color:var(--muted);letter-spacing:0.08em;margin-bottom:28px;font-style:italic; }
-  .missions-title { font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:16px; }
+  /* ── HUB ── */
+  .welcome-name { font-family:var(--font-main);font-weight:700;font-size:clamp(1.1rem,4vw,1.5rem);color:var(--white);margin-bottom:4px;letter-spacing:0.05em; }
+  .welcome-role { font-size:0.78rem;color:var(--gold);letter-spacing:0.18em;margin-bottom:4px;font-weight:700;text-transform:uppercase; }
+  .welcome-org  { font-size:0.75rem;color:var(--muted);letter-spacing:0.08em;margin-bottom:28px;font-style:italic;font-weight:300; }
+  .missions-title { font-family:var(--font-main);font-weight:700;font-size:0.62rem;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase;margin-bottom:16px; }
 
-  .mission-btn { width:100%;margin-bottom:16px;background:rgba(20,27,60,0.9);border:1px solid rgba(0,229,255,0.2);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:20px;cursor:pointer;transition:all 0.3s;text-align:left;color:var(--white);position:relative;overflow:hidden;backdrop-filter:blur(10px); }
+  /* MISSION BUTTONS */
+  .mission-btn {
+    width:100%;margin-bottom:16px;background:rgba(20,27,60,0.9);
+    border:1px solid rgba(0,229,255,0.2);border-radius:16px;padding:20px 24px;
+    display:flex;align-items:center;gap:20px;cursor:pointer;transition:all 0.3s;
+    text-align:left;color:var(--white);position:relative;overflow:hidden;backdrop-filter:blur(10px);
+  }
   .mission-btn::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,255,0.05),transparent);opacity:0;transition:opacity 0.3s; }
   .mission-btn:hover { border-color:var(--accent);transform:translateX(4px);box-shadow:var(--glow); }
   .mission-btn:hover::before { opacity:1; }
@@ -114,168 +198,221 @@
   .mission-btn.purple-mission { border-color:rgba(180,120,255,0.2); }
   .mission-btn.purple-mission:hover { border-color:#b47aff;box-shadow:0 0 30px rgba(180,120,255,0.25); }
   .mission-btn.purple-mission::before { background:linear-gradient(135deg,rgba(180,120,255,0.05),transparent); }
+  .mission-btn.teal-mission  { border-color:rgba(6,214,160,0.2); }
+  .mission-btn.teal-mission:hover  { border-color:var(--green);box-shadow:0 0 30px rgba(6,214,160,0.2); }
+  .mission-btn.coral-mission { border-color:rgba(255,107,107,0.2); }
+  .mission-btn.coral-mission:hover { border-color:var(--coral);box-shadow:0 0 30px rgba(255,107,107,0.2); }
 
-  .mission-icon { width:52px;height:52px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem; }
-  .mission-icon.cyan   { background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.2); }
-  .mission-icon.gold   { background:rgba(255,209,102,0.1);border:1px solid rgba(255,209,102,0.2); }
-  .mission-icon.purple { background:rgba(180,120,255,0.1);border:1px solid rgba(180,120,255,0.2); }
-  .mission-icon.teal   { background:rgba(6,214,160,0.1);  border:1px solid rgba(6,214,160,0.2); }
-  .mission-icon.coral  { background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.2); }
+  /* MISSION ICON */
+  .mission-icon {
+    width:52px;height:52px;flex-shrink:0;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  }
+  .mission-icon.cyan   { background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.2);   color:var(--accent); }
+  .mission-icon.gold   { background:rgba(255,209,102,0.1);border:1px solid rgba(255,209,102,0.2); color:var(--gold); }
+  .mission-icon.purple { background:rgba(180,120,255,0.1);border:1px solid rgba(180,120,255,0.2); color:#b47aff; }
+  .mission-icon.teal   { background:rgba(6,214,160,0.1);  border:1px solid rgba(6,214,160,0.2);   color:var(--green); }
+  .mission-icon.coral  { background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.2); color:var(--coral); }
 
   .mission-info { flex:1; }
-  .mission-tag { font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:4px; }
+  .mission-tag  {
+    font-family:var(--font-main);font-weight:700;font-size:0.58rem;
+    letter-spacing:0.2em;text-transform:uppercase;margin-bottom:4px;color:var(--accent);
+  }
   .mission-tag.gold-tag   { color:var(--gold); }
   .mission-tag.purple-tag { color:#b47aff; }
   .mission-tag.teal-tag   { color:var(--green); }
   .mission-tag.coral-tag  { color:var(--coral); }
-  .mission-name { font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(0.72rem,2.5vw,0.92rem);color:var(--white);margin-bottom:4px; }
-  .mission-desc { font-size:0.78rem;color:var(--muted);line-height:1.4; }
-  .mission-arrow { color:var(--muted);font-size:1.2rem; }
-  .mission-status { display:inline-flex;align-items:center;gap:6px;font-size:0.65rem;letter-spacing:0.1em;padding:4px 10px;border-radius:20px;margin-top:6px;font-family:'Space Mono',monospace; }
+  .mission-name { font-family:var(--font-main);font-weight:700;font-size:clamp(0.72rem,2.5vw,0.92rem);color:var(--white);margin-bottom:4px;letter-spacing:0.03em; }
+  .mission-desc { font-size:0.78rem;color:var(--muted);line-height:1.45;font-weight:300; }
+  .mission-arrow { color:var(--muted);font-size:1rem; }
+
+  .mission-status {
+    display:inline-flex;align-items:center;gap:6px;font-size:0.62rem;
+    letter-spacing:0.12em;padding:4px 10px;border-radius:20px;margin-top:6px;
+    font-family:var(--font-main);font-weight:700;text-transform:uppercase;
+  }
   .status-pending { background:rgba(255,209,102,0.1);color:var(--gold);border:1px solid rgba(255,209,102,0.2); }
   .status-done    { background:rgba(6,214,160,0.1);color:var(--green);border:1px solid rgba(6,214,160,0.2); }
 
-  /* QUIZ */
+  /* ── QUIZ ── */
   #quiz-screen { padding:20px;justify-content:flex-start; }
-  .quiz-inner { width:100%;max-width:640px;margin:auto;padding:20px 0; }
+  .quiz-inner  { width:100%;max-width:640px;margin:auto;padding:20px 0; }
   .quiz-header { display:flex;align-items:center;gap:16px;margin-bottom:20px; }
   .quiz-title-block { flex:1; }
-  .quiz-guide-tag  { font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase; }
-  .quiz-guide-name { font-family:'Orbitron',monospace;font-weight:700;font-size:clamp(0.85rem,3vw,1.1rem);color:var(--white); }
+  .quiz-guide-tag  { font-family:var(--font-main);font-weight:700;font-size:0.58rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase; }
+  .quiz-guide-name { font-family:var(--font-main);font-weight:700;font-size:clamp(0.85rem,3vw,1.1rem);color:var(--white);letter-spacing:0.04em; }
 
   /* SCORE BAR */
-  .score-bar { display:flex;align-items:center;justify-content:space-between;background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);border-radius:12px;padding:10px 18px;margin-bottom:16px; }
-  .score-label { font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.1em; }
-  .score-value { font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--gold);font-weight:700; }
-  .score-pts   { font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted); }
+  .score-bar {
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.2);
+    border-radius:12px;padding:10px 18px;margin-bottom:16px;
+  }
+  .score-label { font-family:var(--font-main);font-weight:700;font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase; }
+  .score-value { font-family:var(--font-main);font-weight:700;font-size:1.2rem;color:var(--gold); }
+  .score-pts   { font-family:var(--font-main);font-weight:300;font-size:0.6rem;color:var(--muted); }
 
   /* PROGRESS */
   .progress-wrap { margin-bottom:20px; }
   .progress-info { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
-  .progress-label { font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em; }
-  .progress-pct   { font-family:'Orbitron',monospace;font-size:0.75rem;color:var(--accent); }
+  .progress-label { font-family:var(--font-main);font-weight:300;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em; }
+  .progress-pct   { font-family:var(--font-main);font-weight:700;font-size:0.75rem;color:var(--accent); }
   .progress-bar   { height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden; }
   .progress-fill  { height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;transition:width 0.5s cubic-bezier(0.4,0,0.2,1); }
 
-  .section-header { background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.15);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:0.82rem;color:var(--accent);font-style:italic;line-height:1.4; }
+  .section-header {
+    background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.15);
+    border-radius:12px;padding:14px 18px;margin-bottom:20px;
+    font-size:0.82rem;color:var(--accent);font-style:italic;font-weight:300;line-height:1.5;
+  }
 
-  /* QUESTION CARD — slide animation, stable background */
-  .question-card { background:rgba(20,27,60,0.9);border:1px solid rgba(0,229,255,0.12);border-radius:20px;padding:clamp(20px,4vw,32px);margin-bottom:20px;backdrop-filter:blur(10px); }
+  /* QUESTION CARD */
+  .question-card {
+    background:rgba(20,27,60,0.9);border:1px solid rgba(0,229,255,0.12);
+    border-radius:20px;padding:clamp(20px,4vw,32px);margin-bottom:20px;backdrop-filter:blur(10px);
+  }
   .question-card.q-slide { animation:qSlide 0.38s cubic-bezier(0.4,0,0.2,1) both; }
   @keyframes qSlide {
-    from { opacity:0; transform:translateX(24px) scale(0.98); }
-    to   { opacity:1; transform:translateX(0)    scale(1); }
+    from { opacity:0;transform:translateX(24px) scale(0.98); }
+    to   { opacity:1;transform:translateX(0)    scale(1); }
   }
 
-  .q-number { font-family:'Orbitron',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.2em;margin-bottom:12px; }
-  .q-text   { font-size:clamp(0.9rem,2.5vw,1.05rem);color:var(--white);line-height:1.55;margin-bottom:24px;font-weight:400; }
+  .q-number { font-family:var(--font-main);font-weight:700;font-size:0.62rem;color:var(--accent);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:12px; }
+  .q-text   { font-family:var(--font-main);font-weight:300;font-size:clamp(0.92rem,2.5vw,1.08rem);color:var(--white);line-height:1.6;margin-bottom:24px; }
 
-  .yn-options { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+  .yn-options     { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
   .likert-options { display:flex;flex-direction:column;gap:10px; }
 
-  /* Option buttons — selection indicator uses border+dot only, background is kept subtle so mobile doesn't flash */
+  /* OPTION BUTTONS */
   .option-btn {
     width:100%;padding:14px 18px;
-    background:rgba(255,255,255,0.03);
-    border:1px solid rgba(255,255,255,0.1);
+    background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);
     border-radius:12px;color:var(--light);
-    font-family:'DM Sans',sans-serif;font-size:0.88rem;
-    cursor:pointer;
-    /* only animate border and the indicator dot, NOT background color — avoids the lingering selection flash on mobile */
-    transition:border-color 0.2s, transform 0.15s;
+    font-family:var(--font-main);font-weight:300;font-size:0.88rem;
+    cursor:pointer;transition:border-color 0.2s,transform 0.15s;
     text-align:left;display:flex;align-items:center;gap:14px;
     -webkit-tap-highlight-color:transparent;
-    will-change:transform;
   }
-  .option-btn .opt-dot { width:20px;height:20px;flex-shrink:0;border-radius:50%;border:2px solid rgba(255,255,255,0.2);transition:border-color 0.2s,background 0.2s;display:flex;align-items:center;justify-content:center; }
+  .option-btn .opt-dot {
+    width:20px;height:20px;flex-shrink:0;border-radius:50%;
+    border:2px solid rgba(255,255,255,0.2);transition:border-color 0.2s,background 0.2s;
+    display:flex;align-items:center;justify-content:center;font-size:0.6rem;
+  }
   .option-btn:hover { border-color:var(--accent);transform:translateX(4px); }
   .option-btn:hover .opt-dot { border-color:var(--accent); }
-
-  /* SELECTED: the card slides away quickly enough that only the dot+border need to show */
-  .option-btn.selected { border-color:var(--accent); background:rgba(0,229,255,0.07); color:var(--white); }
+  .option-btn.selected { border-color:var(--accent);background:rgba(0,229,255,0.07);color:var(--white); }
   .option-btn.selected .opt-dot { background:var(--accent);border-color:var(--accent); }
-  .option-btn.selected .opt-dot::after { content:'✓';font-size:0.65rem;color:var(--void);font-weight:bold; }
-
-  /* Brief scale-pop on select to confirm tap clearly on mobile */
+  .option-btn.selected .opt-dot::after { content:'✓';color:var(--void);font-weight:bold; }
   .option-btn.tap-confirm { animation:tapPop 0.18s ease; }
   @keyframes tapPop { 0%{transform:scale(1)} 50%{transform:scale(0.95)} 100%{transform:scale(1)} }
 
   /* YN */
-  .yn-options .option-btn { justify-content:center;flex-direction:column;text-align:center;padding:18px; }
-  .yn-emoji { font-size:1.8rem;margin-bottom:6px; }
-  .yn-label { font-size:0.9rem;font-weight:500; }
+  .yn-options .option-btn { justify-content:center;flex-direction:column;text-align:center;padding:20px; }
+  .yn-icon  { font-size:1.4rem;margin-bottom:8px; }
+  .yn-label { font-size:0.9rem;font-weight:700;letter-spacing:0.08em; }
   .option-btn.yn-yes.selected { border-color:var(--green);background:rgba(6,214,160,0.08); }
   .option-btn.yn-no.selected  { border-color:var(--coral);background:rgba(255,107,107,0.08); }
+
+  /* OPTION EMOJI / ICON inline */
+  .opt-icon { font-size:0.9rem;width:20px;text-align:center;flex-shrink:0; }
 
   /* FLOATING POINTS */
   .float-pts {
     position:fixed;z-index:999;pointer-events:none;
-    font-family:'Orbitron',monospace;font-weight:900;font-size:1.3rem;
+    font-family:var(--font-main);font-weight:700;font-size:1.3rem;
     color:var(--gold);text-shadow:0 0 20px rgba(255,209,102,0.8);
     animation:floatUp 1s cubic-bezier(0.4,0,0.2,1) forwards;
   }
   @keyframes floatUp {
-    0%  { opacity:0;  transform:translateY(0)    scale(0.6); }
-    20% { opacity:1;  transform:translateY(-16px) scale(1.2); }
-    70% { opacity:1;  transform:translateY(-55px) scale(1); }
-    100%{ opacity:0;  transform:translateY(-80px) scale(0.9); }
+    0%  { opacity:0;transform:translateY(0)    scale(0.6); }
+    20% { opacity:1;transform:translateY(-16px) scale(1.2); }
+    70% { opacity:1;transform:translateY(-55px) scale(1); }
+    100%{ opacity:0;transform:translateY(-80px) scale(0.9); }
   }
 
   /* NAV */
   .quiz-nav { display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap; }
-  .nav-btn { flex:1;min-width:120px;padding:14px 20px;border-radius:12px;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;cursor:pointer;transition:all 0.25s;border:none;display:flex;align-items:center;justify-content:center;gap:8px; }
+  .nav-btn  { flex:1;min-width:120px;padding:14px 20px;border-radius:12px;font-family:var(--font-main);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;border:none;display:flex;align-items:center;justify-content:center;gap:8px; }
   .nav-prev { background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted); }
   .nav-prev:hover { background:rgba(255,255,255,0.08);color:var(--white); }
   .nav-next { background:linear-gradient(135deg,var(--accent),#0088cc);color:var(--void);font-weight:700;box-shadow:0 6px 24px rgba(0,229,255,0.3); }
   .nav-next:hover { filter:brightness(1.1); }
   .nav-next:disabled { opacity:0.4;cursor:not-allowed;filter:none; }
 
-  /* COMPLETE */
+  /* ── COMPLETE ── */
   #complete-screen { justify-content:flex-start;padding-top:40px; }
-  .complete-card { text-align:center;background:rgba(20,27,60,0.9);border:1px solid rgba(6,214,160,0.3);border-radius:24px;padding:40px 32px;max-width:480px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,0.5),0 0 40px rgba(6,214,160,0.15);animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+  .complete-card {
+    text-align:center;background:rgba(20,27,60,0.9);border:1px solid rgba(6,214,160,0.3);
+    border-radius:24px;padding:40px 32px;max-width:480px;width:100%;
+    box-shadow:0 24px 80px rgba(0,0,0,0.5),0 0 40px rgba(6,214,160,0.15);
+    animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
   @keyframes popIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
-  .complete-icon  { font-size:4rem;margin-bottom:16px;animation:rotate 8s linear infinite; }
+  .complete-icon  { font-size:3.5rem;color:var(--green);margin-bottom:16px;animation:rotate 8s linear infinite; }
   @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-  .complete-title { font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.1rem,4vw,1.6rem);color:var(--green);margin-bottom:12px; }
-  .complete-msg   { color:var(--muted);font-size:0.88rem;line-height:1.6;margin-bottom:24px; }
+  .complete-title { font-family:var(--font-main);font-weight:700;font-size:clamp(1.1rem,4vw,1.6rem);color:var(--green);margin-bottom:12px;letter-spacing:0.06em; }
+  .complete-msg   { color:var(--muted);font-size:0.88rem;line-height:1.6;margin-bottom:24px;font-weight:300; }
   .final-score-wrap  { background:rgba(255,209,102,0.07);border:1px solid rgba(255,209,102,0.25);border-radius:16px;padding:20px;margin-bottom:28px; }
-  .final-score-label { font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px; }
-  .final-score-num   { font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2rem,8vw,3rem);color:var(--gold);line-height:1; }
-  .final-score-sub   { font-size:0.78rem;color:var(--muted);margin-top:6px; }
+  .final-score-label { font-family:var(--font-main);font-weight:700;font-size:0.6rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px; }
+  .final-score-num   { font-family:var(--font-main);font-weight:700;font-size:clamp(2rem,8vw,3rem);color:var(--gold);line-height:1; }
+  .final-score-sub   { font-size:0.78rem;color:var(--muted);margin-top:6px;font-weight:300; }
 
-  /* JORNADA II */
+  /* ── JORNADA II ── */
   #jornada-screen { text-align:center; }
-  .jornada-card { background:rgba(20,27,60,0.92);border:1px solid rgba(180,120,255,0.3);border-radius:24px;padding:48px 32px;max-width:500px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 50px rgba(180,120,255,0.15);animation:popIn 0.6s cubic-bezier(0.34,1.56,0.64,1); }
-  .jornada-icon { font-size:3.5rem;margin-bottom:20px;animation:glowPulse 2s ease-in-out infinite; }
+  .jornada-card {
+    background:rgba(20,27,60,0.92);border:1px solid rgba(180,120,255,0.3);
+    border-radius:24px;padding:48px 32px;max-width:500px;width:100%;
+    box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 50px rgba(180,120,255,0.15);
+    animation:popIn 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .jornada-icon    { font-size:3rem;color:#b47aff;margin-bottom:20px;animation:glowPulse 2s ease-in-out infinite; }
   @keyframes glowPulse { 0%,100%{filter:drop-shadow(0 0 8px rgba(180,120,255,0.5))} 50%{filter:drop-shadow(0 0 24px rgba(180,120,255,0.9))} }
-  .jornada-eyebrow { font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;color:#b47aff;text-transform:uppercase;margin-bottom:12px; }
-  .jornada-title   { font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1rem,4vw,1.5rem);color:var(--white);margin-bottom:16px;line-height:1.3; }
-  .jornada-msg     { font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:32px; }
+  .jornada-eyebrow { font-family:var(--font-main);font-weight:700;font-size:0.6rem;letter-spacing:0.3em;color:#b47aff;text-transform:uppercase;margin-bottom:12px; }
+  .jornada-title   { font-family:var(--font-main);font-weight:700;font-size:clamp(1rem,4vw,1.5rem);color:var(--white);margin-bottom:16px;line-height:1.35;letter-spacing:0.04em; }
+  .jornada-msg     { font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:32px;font-weight:300; }
 
-  /* HUB 2 */
+  /* ── HUB 2 ── */
   #hub2-screen { justify-content:flex-start;padding-top:30px; }
-  .hub2-inner { width:100%;max-width:520px;margin:auto;padding:10px 0 40px; }
+  .hub2-inner  { width:100%;max-width:520px;margin:auto;padding:10px 0 40px; }
 
-  /* COMING SOON */
-  .coming-card { text-align:center;background:rgba(20,27,60,0.92);border:1px solid rgba(180,120,255,0.25);border-radius:20px;padding:48px 32px;max-width:400px;width:100%;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
-  .coming-icon  { font-size:3rem;margin-bottom:16px; }
-  .coming-title { font-family:'Orbitron',monospace;font-size:1rem;color:#b47aff;margin-bottom:12px; }
-  .coming-msg   { font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:28px; }
+  /* ── COMING SOON ── */
+  .coming-card {
+    text-align:center;background:rgba(20,27,60,0.92);border:1px solid rgba(180,120,255,0.25);
+    border-radius:20px;padding:48px 32px;max-width:400px;width:100%;
+    animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .coming-icon  { font-size:2.8rem;color:#b47aff;margin-bottom:16px; }
+  .coming-title { font-family:var(--font-main);font-weight:700;font-size:1rem;color:#b47aff;margin-bottom:12px;letter-spacing:0.06em; }
+  .coming-msg   { font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:28px;font-weight:300; }
 
-  /* MODAL */
-  .modal-overlay { position:fixed;inset:0;z-index:100;background:rgba(5,6,15,0.85);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s; }
+  /* ── MODAL ── */
+  .modal-overlay {
+    position:fixed;inset:0;z-index:100;background:rgba(5,6,15,0.85);backdrop-filter:blur(12px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity 0.3s;
+  }
   .modal-overlay.open { opacity:1;pointer-events:all; }
-  .modal-card { background:var(--card);border:1px solid rgba(0,229,255,0.2);border-radius:20px;padding:36px;max-width:560px;width:100%;max-height:80vh;overflow-y:auto;transform:translateY(20px);transition:transform 0.3s; }
+  .modal-card {
+    background:var(--card);border:1px solid rgba(0,229,255,0.2);border-radius:20px;
+    padding:36px;max-width:560px;width:100%;max-height:80vh;overflow-y:auto;
+    transform:translateY(20px);transition:transform 0.3s;
+  }
   .modal-overlay.open .modal-card { transform:translateY(0); }
-  .modal-title { font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px; }
-  .modal-body  { font-size:0.82rem;color:var(--muted);line-height:1.75; }
+  .modal-title { font-family:var(--font-main);font-weight:700;font-size:1rem;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px;letter-spacing:0.05em; }
+  .modal-body  { font-size:0.82rem;color:var(--muted);line-height:1.8;font-weight:300; }
   .modal-body p { margin-bottom:14px; }
-  .modal-body strong { color:var(--light); }
-  .modal-close { width:100%;margin-top:24px;padding:14px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);border-radius:12px;color:var(--accent);font-family:'Space Mono',monospace;font-size:0.75rem;cursor:pointer;transition:all 0.2s; }
+  .modal-body strong { color:var(--light);font-weight:700; }
+  .modal-close {
+    width:100%;margin-top:24px;padding:14px;background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.2);border-radius:12px;color:var(--accent);
+    font-family:var(--font-main);font-weight:700;font-size:0.72rem;
+    letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+  }
   .modal-close:hover { background:rgba(0,229,255,0.15); }
 
   /* ERROR */
-  .error-msg { background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.25);border-radius:10px;padding:12px 16px;color:var(--coral);font-size:0.8rem;margin-top:14px;display:none; }
+  .error-msg { background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.25);border-radius:10px;padding:12px 16px;color:var(--coral);font-size:0.8rem;margin-top:14px;display:none;font-weight:300; }
   .error-msg.show { display:block;animation:shake 0.4s ease; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
 
@@ -286,7 +423,7 @@
 
   @media (max-width:480px) {
     .mission-btn { padding:16px 18px;gap:14px; }
-    .mission-icon { width:44px;height:44px;font-size:1.3rem; }
+    .mission-icon { width:44px;height:44px;font-size:1.1rem; }
     .card { padding:24px 20px; }
     .jornada-card { padding:36px 24px; }
   }
@@ -304,30 +441,32 @@
     <div class="logo-title">SAFETY<span class="logo-dot"></span>MISSION</div>
     <div class="slogan-1">Make Work Great Again</div>
     <div class="slogan-2">Implementando la NOM-035</div>
-    <div class="badge">⚡ MISIÓN ACTIVA</div>
+    <div class="badge"><i class="fa-solid fa-bolt"></i> &nbsp;Misión Activa</div>
   </div>
   <div class="card">
     <div class="field-group">
-      <label class="field-label" for="inp-org">🏢 Organización / Centro de Trabajo</label>
+      <label class="field-label" for="inp-org"><i class="fa-solid fa-building"></i> Organización / Centro de Trabajo</label>
       <input class="field-input" type="text" id="inp-org" placeholder="Nombre de tu organización">
     </div>
     <div class="field-group">
-      <label class="field-label" for="inp-nombre">👤 Nombre completo</label>
+      <label class="field-label" for="inp-nombre"><i class="fa-solid fa-user"></i> Nombre completo</label>
       <input class="field-input" type="text" id="inp-nombre" placeholder="¿Cómo te llaman por aquí?">
     </div>
     <div class="field-group">
-      <label class="field-label" for="inp-puesto">🏷️ Puesto</label>
+      <label class="field-label" for="inp-puesto"><i class="fa-solid fa-tag"></i> Puesto</label>
       <input class="field-input" type="text" id="inp-puesto" placeholder="Tu rol en la organización">
     </div>
     <div class="field-group" style="margin-bottom:8px;">
-      <label class="field-label" for="inp-pass">🔑 Contraseña</label>
+      <label class="field-label" for="inp-pass"><i class="fa-solid fa-key"></i> Contraseña</label>
       <div class="pass-wrap">
         <input class="field-input" type="password" id="inp-pass" placeholder="••••••••">
-        <button class="pass-toggle" type="button" onclick="togglePass()" id="pass-eye">👁️</button>
+        <button class="pass-toggle" type="button" onclick="togglePass()" id="pass-eye">
+          <i class="fa-solid fa-eye" id="pass-eye-icon"></i>
+        </button>
       </div>
     </div>
     <div class="error-msg" id="login-error">Por favor completa todos los campos antes de continuar.</div>
-    <button class="btn-primary" onclick="doLogin()">INICIAR MISIÓN →</button>
+    <button class="btn-primary" onclick="doLogin()">Iniciar Misión &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
     <div class="privacy-link">Al ingresar aceptas nuestra <a onclick="openPrivacy()">Declaración de Confidencialidad</a></div>
   </div>
 </div>
@@ -343,29 +482,32 @@
       <div class="welcome-role" id="hub-role">Sin cargo</div>
       <div class="welcome-org"  id="hub-org">—</div>
     </div>
-    <div class="missions-title">▸ JORNADA I — DIAGNÓSTICO</div>
+    <div class="missions-title"><i class="fa-solid fa-circle-dot" style="margin-right:6px;"></i>Jornada I — Diagnóstico</div>
+
     <button class="mission-btn" onclick="startQuiz('II')">
-      <div class="mission-icon cyan">🧩</div>
+      <div class="mission-icon cyan"><i class="fa-solid fa-puzzle-piece"></i></div>
       <div class="mission-info">
-        <div class="mission-tag">MISIÓN 01</div>
+        <div class="mission-tag">Misión 01</div>
         <div class="mission-name">Guía de Referencia II</div>
         <div class="mission-desc">Factores de riesgo psicosocial · Hasta 50 trabajadores</div>
-        <div class="mission-status status-pending" id="status-II">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending" id="status-II"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
+
     <button class="mission-btn gold-mission" onclick="startQuiz('III')">
-      <div class="mission-icon gold">🔬</div>
+      <div class="mission-icon gold"><i class="fa-solid fa-microscope"></i></div>
       <div class="mission-info">
-        <div class="mission-tag gold-tag">MISIÓN 02</div>
+        <div class="mission-tag gold-tag">Misión 02</div>
         <div class="mission-name">Guía de Referencia III</div>
         <div class="mission-desc">Factores de riesgo psicosocial + Entorno organizacional · +50 trabajadores</div>
-        <div class="mission-status status-pending" id="status-III">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending" id="status-III"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
+
     <div style="text-align:center;margin-top:8px;">
-      <button class="btn-back" onclick="doLogout()">← Salir</button>
+      <button class="btn-back" onclick="doLogout()"><i class="fa-solid fa-arrow-left"></i> Salir</button>
     </div>
   </div>
 </div>
@@ -374,15 +516,16 @@
 <div class="screen" id="quiz-screen">
   <div class="quiz-inner">
     <div class="quiz-header">
-      <button class="btn-back" style="margin:0;flex-shrink:0;" onclick="goHub()">← Volver</button>
+      <button class="btn-back" style="margin:0;flex-shrink:0;" onclick="goHub()"><i class="fa-solid fa-arrow-left"></i> Volver</button>
       <div class="quiz-title-block">
-        <div class="quiz-guide-tag" id="q-guide-tag">GUÍA II</div>
+        <div class="quiz-guide-tag"  id="q-guide-tag">Guía II</div>
         <div class="quiz-guide-name" id="q-guide-name">Cargando...</div>
       </div>
     </div>
+
     <div class="score-bar">
       <div>
-        <div class="score-label">⭐ PUNTOS ACUMULADOS</div>
+        <div class="score-label"><i class="fa-solid fa-star" style="color:var(--gold);margin-right:6px;"></i>Puntos acumulados</div>
         <div class="score-pts">+10 pts por respuesta</div>
       </div>
       <div style="text-align:right;">
@@ -390,6 +533,7 @@
         <div class="score-pts">pts</div>
       </div>
     </div>
+
     <div class="progress-wrap">
       <div class="progress-info">
         <span class="progress-label" id="q-progress-label">Pregunta 0 de 0</span>
@@ -397,11 +541,17 @@
       </div>
       <div class="progress-bar"><div class="progress-fill" id="q-progress-fill" style="width:0%"></div></div>
     </div>
+
     <div id="q-section-header" class="section-header" style="display:none;"></div>
     <div id="q-card" class="question-card"></div>
+
     <div class="quiz-nav">
-      <button class="nav-btn nav-prev" id="btn-prev" onclick="navQuestion(-1)" disabled>‹ ANTERIOR</button>
-      <button class="nav-btn nav-next" id="btn-next" onclick="navQuestion(1)">SIGUIENTE ›</button>
+      <button class="nav-btn nav-prev" id="btn-prev" onclick="navQuestion(-1)" disabled>
+        <i class="fa-solid fa-chevron-left"></i> Anterior
+      </button>
+      <button class="nav-btn nav-next" id="btn-next" onclick="navQuestion(1)">
+        Siguiente <i class="fa-solid fa-chevron-right"></i>
+      </button>
     </div>
   </div>
 </div>
@@ -409,102 +559,104 @@
 <!-- ══ SCREEN 4: COMPLETE ══ -->
 <div class="screen" id="complete-screen">
   <div class="complete-card">
-    <div class="complete-icon">🛸</div>
-    <div class="complete-title" id="complete-title">¡MISIÓN COMPLETADA!</div>
+    <div class="complete-icon"><i class="fa-solid fa-rocket"></i></div>
+    <div class="complete-title" id="complete-title">¡Misión Completada!</div>
     <div class="complete-msg"   id="complete-msg"></div>
     <div class="final-score-wrap">
-      <div class="final-score-label">🏆 Score Final de la Misión</div>
+      <div class="final-score-label"><i class="fa-solid fa-trophy" style="color:var(--gold);margin-right:6px;"></i>Score Final de la Misión</div>
       <div class="final-score-num" id="final-score-num">0</div>
       <div class="final-score-sub" id="final-score-sub">puntos obtenidos</div>
     </div>
-    <button class="btn-primary" onclick="afterComplete()" id="complete-cta">CONTINUAR →</button>
+    <button class="btn-primary" onclick="afterComplete()" id="complete-cta">Continuar &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
   </div>
 </div>
 
-<!-- ══ SCREEN 5: JORNADA II TRANSITION ══ -->
+<!-- ══ SCREEN 5: JORNADA II ══ -->
 <div class="screen" id="jornada-screen">
   <div class="jornada-card">
-    <div class="jornada-icon">🌌</div>
+    <div class="jornada-icon"><i class="fa-solid fa-galaxy"></i></div>
     <div class="jornada-eyebrow">Desbloqueado</div>
     <div class="jornada-title">Jornada II:<br>Asignación de Misiones Especiales para Ti</div>
     <div class="jornada-msg">
       Con base en tus respuestas el sistema te ha asignado una serie de misiones que deberás cumplir para mejorar el entorno de trabajo de tu organización.<br><br>
-      <strong style="color:var(--white);">¡A por ello!</strong> 🚀
+      <strong style="color:var(--white);">¡A por ello!</strong>
     </div>
     <button class="btn-primary" onclick="showScreen('hub2-screen')" style="background:linear-gradient(135deg,#b47aff,#7c3aed);box-shadow:0 8px 32px rgba(124,58,237,0.35);">
-      VER MIS MISIONES →
+      Ver mis Misiones &nbsp;<i class="fa-solid fa-arrow-right"></i>
     </button>
   </div>
 </div>
 
-<!-- ══ SCREEN 6: HUB 2 — SENSIBILIZACIÓN ══ -->
+<!-- ══ SCREEN 6: HUB 2 ══ -->
 <div class="screen" id="hub2-screen">
   <div class="hub2-inner">
     <div class="logo-wrap" style="margin-bottom:20px;">
       <div class="logo-title" style="font-size:clamp(1.2rem,4vw,1.8rem);">SAFETY<span class="logo-dot"></span>MISSION</div>
     </div>
     <div style="text-align:center;margin-bottom:24px;">
-      <div class="missions-title" style="font-size:0.7rem;color:#b47aff;letter-spacing:0.2em;">▸ JORNADA II — SENSIBILIZACIÓN</div>
-      <div style="font-size:0.8rem;color:var(--muted);margin-top:6px;">Misiones asignadas especialmente para ti</div>
+      <div class="missions-title" style="font-size:0.68rem;color:#b47aff;letter-spacing:0.25em;">
+        <i class="fa-solid fa-circle-dot" style="margin-right:6px;"></i>Jornada II — Sensibilización
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;font-weight:300;">Misiones asignadas especialmente para ti</div>
     </div>
 
     <button class="mission-btn purple-mission" onclick="showComingSoon('El Peso Invisible')">
-      <div class="mission-icon purple">⚖️</div>
+      <div class="mission-icon purple"><i class="fa-solid fa-scale-balanced"></i></div>
       <div class="mission-info">
-        <div class="mission-tag purple-tag">MISIÓN 03</div>
+        <div class="mission-tag purple-tag">Misión 03</div>
         <div class="mission-name">El Peso Invisible</div>
         <div class="mission-desc">Cuando todo parece normal, pero algo ya está cargándose de más</div>
-        <div class="mission-status status-pending">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
 
     <button class="mission-btn gold-mission" onclick="showComingSoon('Señales en el Entorno')">
-      <div class="mission-icon gold">🔍</div>
+      <div class="mission-icon gold"><i class="fa-solid fa-magnifying-glass"></i></div>
       <div class="mission-info">
-        <div class="mission-tag gold-tag">MISIÓN 04</div>
+        <div class="mission-tag gold-tag">Misión 04</div>
         <div class="mission-name">Señales en el Entorno</div>
         <div class="mission-desc">No siempre te dicen lo que pasa, pero el entorno lo delata</div>
-        <div class="mission-status status-pending">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
 
     <button class="mission-btn" onclick="showComingSoon('Ruido en la Ruta')">
-      <div class="mission-icon cyan">📡</div>
+      <div class="mission-icon cyan"><i class="fa-solid fa-tower-broadcast"></i></div>
       <div class="mission-info">
-        <div class="mission-tag">MISIÓN 05</div>
+        <div class="mission-tag">Misión 05</div>
         <div class="mission-name">Ruido en la Ruta</div>
         <div class="mission-desc">Cuando el mensaje pasa por demasiadas manos y llega roto</div>
-        <div class="mission-status status-pending">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
 
-    <button class="mission-btn" style="border-color:rgba(6,214,160,0.2);" onclick="showComingSoon('La Red de Apoyo')">
-      <div class="mission-icon teal">🕸️</div>
+    <button class="mission-btn teal-mission" onclick="showComingSoon('La Red de Apoyo')">
+      <div class="mission-icon teal"><i class="fa-solid fa-network-wired"></i></div>
       <div class="mission-info">
-        <div class="mission-tag teal-tag">MISIÓN 06</div>
+        <div class="mission-tag teal-tag">Misión 06</div>
         <div class="mission-name">La Red de Apoyo</div>
         <div class="mission-desc">Nadie resuelve solo lo que se rompe en equipo</div>
-        <div class="mission-status status-pending">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
 
-    <button class="mission-btn" style="border-color:rgba(255,107,107,0.2);" onclick="showComingSoon('Punto de Equilibrio')">
-      <div class="mission-icon coral">⚡</div>
+    <button class="mission-btn coral-mission" onclick="showComingSoon('Punto de Equilibrio')">
+      <div class="mission-icon coral"><i class="fa-solid fa-bolt"></i></div>
       <div class="mission-info">
-        <div class="mission-tag coral-tag">MISIÓN 07</div>
+        <div class="mission-tag coral-tag">Misión 07</div>
         <div class="mission-name">Punto de Equilibrio</div>
         <div class="mission-desc">Cuando el sistema ya te mostró sus grietas, toca decidir qué haces con eso</div>
-        <div class="mission-status status-pending">⬡ PENDIENTE</div>
+        <div class="mission-status status-pending"><i class="fa-regular fa-circle"></i> Pendiente</div>
       </div>
-      <div class="mission-arrow">›</div>
+      <div class="mission-arrow"><i class="fa-solid fa-chevron-right"></i></div>
     </button>
 
     <div style="text-align:center;margin-top:8px;">
-      <button class="btn-back" onclick="doLogout()">← Salir</button>
+      <button class="btn-back" onclick="doLogout()"><i class="fa-solid fa-arrow-left"></i> Salir</button>
     </div>
   </div>
 </div>
@@ -512,11 +664,11 @@
 <!-- ══ SCREEN 7: COMING SOON ══ -->
 <div class="screen" id="coming-screen">
   <div class="coming-card">
-    <div class="coming-icon">🛠️</div>
+    <div class="coming-icon"><i class="fa-solid fa-wrench"></i></div>
     <div class="coming-title" id="coming-mission-name">Misión</div>
     <div class="coming-msg">Estamos desarrollando los niveles.<br>Muy pronto esta misión estará lista para ti. ¡Mantente en alerta, agente!</div>
     <button class="btn-primary" onclick="showScreen('hub2-screen')" style="background:linear-gradient(135deg,#b47aff,#7c3aed);box-shadow:0 8px 32px rgba(124,58,237,0.3);">
-      ← VOLVER A MISIONES
+      <i class="fa-solid fa-arrow-left"></i> &nbsp;Volver a Misiones
     </button>
   </div>
 </div>
@@ -524,7 +676,7 @@
 <!-- ══ PRIVACY MODAL ══ -->
 <div class="modal-overlay" id="privacy-modal">
   <div class="modal-card">
-    <div class="modal-title">🔒 Declaración de Confidencialidad</div>
+    <div class="modal-title"><i class="fa-solid fa-lock"></i> Declaración de Confidencialidad</div>
     <div class="modal-body">
       <p><strong>Aviso de Privacidad Simplificado – Safety Mission / NOM-035</strong></p>
       <p>La información que proporcionas en esta plataforma, incluyendo tu nombre, puesto, organización y las respuestas a los cuestionarios de las <strong>Guías de Referencia II y III de la NOM-035-STPS-2018</strong>, será tratada de forma <strong>estrictamente confidencial</strong>.</p>
@@ -533,14 +685,14 @@
       <p><strong>Tus datos no se comparten</strong> con terceros con fines comerciales ni publicitarios. No se utiliza ningún sistema de seguimiento externo.</p>
       <p><strong>Derechos ARCO:</strong> Tienes derecho de Acceso, Rectificación, Cancelación y Oposición en los términos de la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares</strong>.</p>
     </div>
-    <button class="modal-close" onclick="closePrivacy()">Entendido – Cerrar</button>
+    <button class="modal-close" onclick="closePrivacy()">Entendido — Cerrar</button>
   </div>
 </div>
 
 <script>
 // STARS
 (function(){
-  const w = document.getElementById('stars');
+  const w=document.getElementById('stars');
   for(let i=0;i<130;i++){
     const s=document.createElement('div'); s.className='star';
     const sz=Math.random()*2.5+0.5;
@@ -551,7 +703,7 @@
 
 // DATA – Guía II
 const GUIA_II = {
-  tag:'GUÍA II', name:'Identificación de Factores de Riesgo Psicosocial',
+  tag:'Guía II', name:'Identificación de Factores de Riesgo Psicosocial',
   sections:[
     {header:'Considera las condiciones de tu centro de trabajo, así como la cantidad y ritmo de trabajo.',questions:[
       {id:1,text:'Mi trabajo me exige hacer mucho esfuerzo físico',type:'likert'},
@@ -626,7 +778,7 @@ const GUIA_II = {
 
 // DATA – Guía III
 const GUIA_III = {
-  tag:'GUÍA III', name:'Factores de Riesgo Psicosocial y Entorno Organizacional',
+  tag:'Guía III', name:'Factores de Riesgo Psicosocial y Entorno Organizacional',
   sections:[
     {header:'Considera las condiciones ambientales de tu centro de trabajo.',questions:[
       {id:1,text:'El espacio donde trabajo me permite realizar mis actividades de manera segura e higiénica',type:'likert'},
@@ -738,23 +890,22 @@ const GUIA_III = {
 };
 
 // STATE
-let currentUser = null, currentGuia = null, flatQuestions = [], currentQIdx = 0;
-let answers = {}, quizScore = 0, transitioning = false;
-let completedMissions = {II:false, III:false};
+let currentUser=null, currentGuia=null, flatQuestions=[], currentQIdx=0;
+let answers={}, quizScore=0, transitioning=false;
+let completedMissions={II:false,III:false};
 
 // SCREEN
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const el = document.getElementById(id);
-  el.classList.add('active');
-  el.scrollTop = 0;
+  const el=document.getElementById(id); el.classList.add('active'); el.scrollTop=0;
 }
 
 // PASSWORD TOGGLE
 function togglePass(){
-  const inp=document.getElementById('inp-pass'), eye=document.getElementById('pass-eye');
-  if(inp.type==='password'){ inp.type='text'; eye.textContent='🙈'; }
-  else { inp.type='password'; eye.textContent='👁️'; }
+  const inp=document.getElementById('inp-pass');
+  const icon=document.getElementById('pass-eye-icon');
+  if(inp.type==='password'){ inp.type='text'; icon.className='fa-solid fa-eye-slash'; }
+  else { inp.type='password'; icon.className='fa-solid fa-eye'; }
 }
 
 // LOGIN
@@ -784,7 +935,7 @@ function openPrivacy(){ document.getElementById('privacy-modal').classList.add('
 function closePrivacy(){ document.getElementById('privacy-modal').classList.remove('open'); }
 document.getElementById('privacy-modal').addEventListener('click',function(e){ if(e.target===this) closePrivacy(); });
 
-// QUIZ SETUP
+// QUIZ
 function buildFlat(guia){
   const flat=[];
   guia.sections.forEach((sec,si)=>sec.questions.forEach(q=>flat.push({...q,sectionHeader:sec.header,sectionIdx:si})));
@@ -800,26 +951,25 @@ function startQuiz(key){
 }
 
 // FLOATING POINTS
-function spawnPts(pts, x, y){
+function spawnPts(pts,x,y){
   const el=document.createElement('div'); el.className='float-pts';
   el.textContent=`+${pts}`; el.style.left=`${x-20}px`; el.style.top=`${y-50}px`;
   document.body.appendChild(el); setTimeout(()=>el.remove(),1100);
 }
-function addScore(pts, e){
-  quizScore+=pts;
-  document.getElementById('live-score').textContent=quizScore;
-  const x = e?(e.clientX||(e.touches&&e.touches[0]?e.touches[0].clientX:window.innerWidth/2)):window.innerWidth/2;
-  const y = e?(e.clientY||(e.touches&&e.touches[0]?e.touches[0].clientY:200)):200;
+function addScore(pts,e){
+  quizScore+=pts; document.getElementById('live-score').textContent=quizScore;
+  const x=e?(e.clientX||(e.touches&&e.touches[0]?e.touches[0].clientX:window.innerWidth/2)):window.innerWidth/2;
+  const y=e?(e.clientY||(e.touches&&e.touches[0]?e.touches[0].clientY:200)):200;
   spawnPts(pts,x,y);
 }
 
 // LIKERT OPTIONS
 const OPTS=[
-  {v:'siempre',l:'Siempre',e:'🔴'},
-  {v:'casi-siempre',l:'Casi siempre',e:'🟠'},
-  {v:'algunas-veces',l:'Algunas veces',e:'🟡'},
-  {v:'casi-nunca',l:'Casi nunca',e:'🟢'},
-  {v:'nunca',l:'Nunca',e:'⚪'},
+  {v:'siempre',      l:'Siempre',       icon:'fa-circle-dot',    color:'#ff6b6b'},
+  {v:'casi-siempre', l:'Casi siempre',  icon:'fa-circle-dot',    color:'#ffa94d'},
+  {v:'algunas-veces',l:'Algunas veces', icon:'fa-circle-dot',    color:'#ffd166'},
+  {v:'casi-nunca',   l:'Casi nunca',    icon:'fa-circle-dot',    color:'#06d6a0'},
+  {v:'nunca',        l:'Nunca',         icon:'fa-circle',        color:'#8892b0'},
 ];
 
 function renderQ(){
@@ -833,49 +983,57 @@ function renderQ(){
 
   const card=document.getElementById('q-card'), saved=answers[String(q.id)];
   let html='';
+
   if(q.type==='yn'){
-    html=`<div class="q-number">PREGUNTA ${num}</div><div class="q-text">${q.text}</div>
+    html=`<div class="q-number">Pregunta ${num}</div><div class="q-text">${q.text}</div>
     <div class="yn-options">
-      <button class="option-btn yn-yes ${saved==='si'?'selected':''}" onclick="selYN('${q.id}','si',event)"><div class="yn-emoji">✅</div><div class="yn-label">Sí</div></button>
-      <button class="option-btn yn-no  ${saved==='no'?'selected':''}" onclick="selYN('${q.id}','no',event)"><div class="yn-emoji">⬜</div><div class="yn-label">No</div></button>
+      <button class="option-btn yn-yes ${saved==='si'?'selected':''}" onclick="selYN('${q.id}','si',event)">
+        <div class="yn-icon"><i class="fa-solid fa-circle-check" style="color:var(--green);"></i></div>
+        <div class="yn-label">Sí</div>
+      </button>
+      <button class="option-btn yn-no ${saved==='no'?'selected':''}" onclick="selYN('${q.id}','no',event)">
+        <div class="yn-icon"><i class="fa-solid fa-circle-xmark" style="color:var(--coral);"></i></div>
+        <div class="yn-label">No</div>
+      </button>
     </div>`;
   } else {
-    html=`<div class="q-number">PREGUNTA ${num}</div><div class="q-text">${q.text}</div><div class="likert-options">`+
-    OPTS.map(o=>`<button class="option-btn ${saved===o.v?'selected':''}" onclick="selL('${q.id}','${o.v}',event)"><div class="opt-dot">${saved===o.v?'✓':''}</div><span>${o.e} ${o.l}</span></button>`).join('')+`</div>`;
+    html=`<div class="q-number">Pregunta ${num}</div><div class="q-text">${q.text}</div><div class="likert-options">`+
+    OPTS.map(o=>`
+      <button class="option-btn ${saved===o.v?'selected':''}" onclick="selL('${q.id}','${o.v}',event)">
+        <div class="opt-dot">${saved===o.v?'✓':''}</div>
+        <i class="fa-solid ${o.icon} opt-icon" style="color:${o.color};flex-shrink:0;"></i>
+        <span>${o.l}</span>
+      </button>`).join('')+`</div>`;
   }
 
-  // slide-in animation — remove class, update content, re-add
   card.classList.remove('q-slide');
   card.innerHTML=html;
-  void card.offsetWidth; // force reflow
+  void card.offsetWidth;
   card.classList.add('q-slide');
 
   document.getElementById('btn-prev').disabled=currentQIdx===0;
   const last=currentQIdx===total-1;
   const nb=document.getElementById('btn-next');
-  nb.textContent=last?'FINALIZAR ✓':'SIGUIENTE ›'; nb.disabled=false;
+  nb.innerHTML=last?'Finalizar &nbsp;<i class="fa-solid fa-check"></i>':'Siguiente &nbsp;<i class="fa-solid fa-chevron-right"></i>';
+  nb.disabled=false;
 }
 
-function selL(qId, val, e){
+function selL(qId,val,e){
   if(transitioning) return;
   const fresh=!answers[qId]; answers[qId]=val;
   if(fresh) addScore(10,e);
-
-  // Visual feedback: clear all, mark selected, scale-pop on tapped button
   document.querySelectorAll('.option-btn').forEach(b=>{ b.classList.remove('selected','tap-confirm'); const d=b.querySelector('.opt-dot'); if(d) d.textContent=''; });
   e.currentTarget.classList.add('selected','tap-confirm');
   const d=e.currentTarget.querySelector('.opt-dot'); if(d) d.textContent='✓';
-
-  // Delay is long enough to show the selection clearly before the slide, short enough to feel snappy
   transitioning=true;
   setTimeout(()=>{ transitioning=false; navQuestion(1); }, 650);
 }
 
-function selYN(qId, val, e){
+function selYN(qId,val,e){
   if(transitioning) return;
   const fresh=!answers[qId]; answers[qId]=val;
   if(fresh) addScore(10,e);
-  renderQ(); // re-render to show selection
+  renderQ();
   transitioning=true;
   setTimeout(()=>{
     transitioning=false;
@@ -902,29 +1060,30 @@ function navQuestion(dir){
   document.getElementById('quiz-screen').scrollTop=0;
 }
 
-// FINISH
 function finishQuiz(){
   completedMissions[currentGuia]=true;
   const st=document.getElementById('status-'+currentGuia);
-  if(st){ st.className='mission-status status-done'; st.textContent='✓ COMPLETADO'; }
-  document.getElementById('complete-title').textContent=`¡MISIÓN ${currentGuia} COMPLETADA!`;
-  document.getElementById('complete-msg').innerHTML=`<strong>${currentUser?.nombre||'Agente'}</strong>, completaste exitosamente el cuestionario de la Guía de Referencia ${currentGuia}. Tus respuestas han quedado registradas. 🎉`;
+  if(st){ st.className='mission-status status-done'; st.innerHTML='<i class="fa-solid fa-circle-check"></i> Completado'; }
+  document.getElementById('complete-title').textContent=`¡Misión ${currentGuia} Completada!`;
+  document.getElementById('complete-msg').innerHTML=`<strong>${currentUser?.nombre||'Agente'}</strong>, completaste exitosamente el cuestionario de la Guía de Referencia ${currentGuia}. Tus respuestas han quedado registradas.`;
   document.getElementById('final-score-num').textContent=quizScore;
   document.getElementById('final-score-sub').textContent='puntos obtenidos en esta misión';
   const both=completedMissions.II&&completedMissions.III;
   const cta=document.getElementById('complete-cta');
-  cta.textContent=both?'🌌 DESBLOQUEAR JORNADA II →':'← VOLVER AL HUB';
-  if(both){ cta.style.background='linear-gradient(135deg,#b47aff,#7c3aed)'; cta.style.boxShadow='0 8px 32px rgba(124,58,237,0.35)'; }
-  else { cta.style.background=''; cta.style.boxShadow=''; }
+  if(both){
+    cta.innerHTML='Desbloquear Jornada II &nbsp;<i class="fa-solid fa-unlock"></i>';
+    cta.style.background='linear-gradient(135deg,#b47aff,#7c3aed)';
+    cta.style.boxShadow='0 8px 32px rgba(124,58,237,0.35)';
+  } else {
+    cta.innerHTML='Volver al Hub &nbsp;<i class="fa-solid fa-arrow-left"></i>';
+    cta.style.background=''; cta.style.boxShadow='';
+  }
   showScreen('complete-screen');
 }
 function afterComplete(){
-  const both=completedMissions.II&&completedMissions.III;
-  showScreen(both?'jornada-screen':'hub-screen');
+  showScreen(completedMissions.II&&completedMissions.III?'jornada-screen':'hub-screen');
 }
 function goHub(){ showScreen('hub-screen'); }
-
-// COMING SOON
 function showComingSoon(name){
   document.getElementById('coming-mission-name').textContent=name;
   showScreen('coming-screen');
